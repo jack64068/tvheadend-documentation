@@ -35,3 +35,49 @@ td img {
 li.toctree-l3:first-child {
     display: none;
 }
+
+/* --- Chinese font support --- */
+/*
+ Recommended strategy:
+ 1. Prefer loading Noto Sans SC from Google Fonts when online.
+ 2. Provide a local fallback by placing font files under `docs/fonts/`.
+    See `docs/fonts/README.md` for download instructions.
+*/
+
+/* Load remote Google Font when possible */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap');
+
+/* Local fallback - looks for fonts placed in site build under /fonts/ */
+@font-face {
+    font-family: 'Noto Sans SC Local';
+    src: local('Noto Sans SC'),
+         url('/fonts/NotoSansSC-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Noto Sans SC Local';
+    src: local('Noto Sans SC Bold'),
+         url('/fonts/NotoSansSC-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Apply to body and headings. Keep sensible fallbacks. */
+body, p, li, dd, dt, th, td {
+    font-family: 'Noto Sans SC', 'Noto Sans SC Local', "Microsoft Yahei", "WenQuanYi Micro Hei", "PingFang SC", "Hiragino Sans GB", Helvetica, Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Sans SC', 'Noto Sans SC Local', "Microsoft Yahei", "PingFang SC", Helvetica, Arial, sans-serif;
+}
+
+/* Improve Chinese line-height and rendering */
+body {
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
